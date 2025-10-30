@@ -1,0 +1,124 @@
+% README ================================
+% 
+%   Zry's Deck is a slide deck template
+%       created by Zhean Ganituen (2025)
+%       see the following:
+%       (Repository) |
+%       
+% 
+%   Philosophy:
+%       Slides SHOULD NOT be cluttered.
+%       This is intentionally, cavemanic
+%       to avoid over-decoration.
+% 
+%   This is compatible with PDFLaTeX
+% 
+%   This uses the following fonts:
+%       - libertine (math/serif)
+%       - biolinum (libertine sans)
+%       - inconsolata
+% 
+%   The documentation within the code
+%       (for the important sections) are
+%       as follows:
+%       1) Title
+%       2) TOC
+%       3) METADATA
+%       4) CONTENT
+% 
+% END README =============================
+
+
+\documentclass[aspectratio=169]{beamer}
+\usepackage{amsmath,amssymb}
+\usepackage{zrysdeck}
+
+% ========== TITLE
+%   By default, the title slide is made 
+%       automatically. Remove the line
+%       below to disable.
+% \disableautotitle%
+
+% ========== TOC
+%   Enable TOC
+\enabletoc%
+%   Enable TOC at the start of each section
+\enablesectiontoc%
+
+% ========== METADATA
+%   Presentation title must be relatively
+%       short
+%   For multiple authors use
+%       `\and \textbf{OtherName}`
+%   For your University or affiliation
+%       use
+%       ``\institute{YourUniversity}'`
+\title{My Presentation Title}
+\author{
+    \textbf{Your Name} \and 
+    \textbf{Collaborator Name}
+}
+\institute{Your University or Organization}
+\date{\today}
+
+\begin{document}
+
+% ========== CONTENT
+%   You can add sections by:
+%       `\section{sectionName}`
+% 
+%   You can create a slide by:
+%       ```\begin{content}{slideName}
+%       % your content.
+%       \end{content}
+%       ```
+%   
+%   Content areas support footnotes,
+%       math, and images. 
+% 
+%   The function `\emphasiscol{text}`
+%       changes the color of the font
+%       to a blue color for emphasis.
+\section{Introduction}
+
+\begin{content}{Introduction}
+    \begin{itemize}
+        \item First point about the topic
+        \item Second point with \emph{emphasis}
+        \item Third point with math: $f(x) = x^2$
+    \end{itemize}
+
+    Random math:
+    \begin{equation}
+        \forall i \in \mathcal{L}(M)\left(\mathcal{L}(M)\subset \Sigma^* \Longrightarrow i\in\Sigma^*\right)
+    \end{equation}
+\end{content}
+
+\section{Main Content}
+
+\begin{content}{About me}
+    I made this, it's pretty boring, as things should be.
+\end{content}
+
+\subsection{A Subsection}
+
+\begin{content}{Main Content}
+    \begin{itemize}
+        \item Key finding one
+        \item Key finding two
+        \item Key finding three\footnote{Important detail here}
+    \end{itemize}
+\end{content}
+
+\section{Conclusion}
+
+\begin{content}{Conclusion}
+    Summary of main points:
+    \begin{itemize}
+        \item Takeaway one
+        \item Takeaway two
+        \item Future work
+    \end{itemize}
+\end{content}
+
+\end{document}

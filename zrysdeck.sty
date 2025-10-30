@@ -1,0 +1,158 @@
+% README ================================
+% 
+%   YOU'RE IN THE STYLE FILE
+% 
+%   Zry's Deck is a slide deck template
+%       created by Zhean Ganituen (2025)
+%       see the following:
+%       (Repository) |
+%       
+% 
+%   Philosophy:
+%       Slides SHOULD NOT be cluttered.
+%       This is intentionally, cavemanic
+%       to avoid over-decoration.
+% 
+%   This is compatible with PDFLaTeX
+% 
+%   This uses the following fonts:
+%       - libertine (math/serif)
+%       - biolinum (libertine sans)
+%       - inconsolata
+% 
+%   The documentation within the code
+%       (for the important sections) are
+%       as follows:
+%       1) Title
+%       2) TOC
+%       3) METADATA
+%       4) CONTENT
+% 
+% END README =============================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zrysdeck}[2025/10/30 zrysdeck Presentation Style]
+
+% ========== FONTS
+\RequirePackage[T1]{fontenc}
+\RequirePackage{libertine} % Libertine for text (serif)
+\RequirePackage{biolinum} % Biolinum for sans-serif
+\RequirePackage{inconsolata} % Inconsolata for monospace
+\RequirePackage{libertinust1math} % Libertine for math
+
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme[onlymath]{serif}
+
+% ========== COLORS
+\definecolor{background}{HTML}{1d1d1d}
+\definecolor{textcolor}{HTML}{dfdfdf}
+\definecolor{emphasisblue}{HTML}{5b9bd5}
+
+\setbeamercolor{background canvas}{bg=background}
+
+% ========== BEAMER SETTINGS
+\usetheme{default}
+
+\setbeamercolor{normal text}{fg=textcolor, bg=background}
+\setbeamercolor{structure}{fg=emphasisblue}
+\setbeamercolor{frametitle}{fg=textcolor, bg=background}
+\setbeamercolor{title}{fg=textcolor}
+\setbeamercolor{author}{fg=textcolor}
+\setbeamercolor{date}{fg=textcolor}
+\setbeamercolor{item}{fg=emphasisblue}
+\setbeamercolor{section in toc}{fg=textcolor}
+\setbeamercolor{footnote}{fg=textcolor}
+\setbeamercolor{footnote mark}{fg=emphasisblue}
+\setbeamerfont{footnote}{size=\tiny}
+
+\setbeamersize{text margin left=0.05\paperwidth, text margin right=0.05\paperwidth}
+\setlength{\headsep}{0.05\paperheight}
+\addtobeamertemplate{frametitle}{}{\vspace{0.05\paperheight}}
+
+% ========== NAVIGATION
+\setbeamertemplate{navigation symbols}{}
+
+% ========== TITLE PAGE
+\setbeamertemplate{title page}{
+    \vspace{0.15\paperheight}
+    \hspace{0.05\paperwidth}
+    \begin{minipage}[t]{0.9\paperwidth}
+        \raggedright
+        {\fontsize{18}{21.6}\selectfont\bfseries\inserttitle\par}
+        
+        \vspace{1.5em}
+        {\fontsize{12}{14.4}\selectfont\insertauthor\par}
+        
+        \vspace{3em}
+        {\fontsize{11}{13.2}\selectfont\insertinstitute\par}
+        \vspace{0.3em}
+        {\fontsize{11}{13.2}\selectfont\insertdate\par}
+    \end{minipage}
+}
+
+% ========== AUTO TITLE PAGE
+\newif\ifzrysdeckautotitle
+\zrysdeckautotitletrue
+
+\newcommand{\disableautotitle}{\zrysdeckautotitlefalse}
+
+% ========== TABLE OF CONTENTS
+\newif\ifzrysdecktoc
+\zrysdecktocfalse % default is false
+\newcommand{\enabletoc}{\zrysdecktoctrue}
+
+\AtBeginDocument{
+    \ifzrysdeckautotitle
+        \begin{frame}[plain]
+            \titlepage
+        \end{frame}
+    \fi
+    \ifzrysdecktoc
+        \begin{frame}[t]{Outline}
+            \tableofcontents
+        \end{frame}
+    \fi
+}
+
+% ========== SLIDE TITLE
+\setbeamertemplate{frametitle}{
+    \vspace{0.05\paperheight}
+    \hspace{0.05\paperwidth}
+    \begin{minipage}[t]{0.9\paperwidth}
+        \raggedright
+        \insertframetitle
+    \end{minipage}
+}
+
+% ========== FOOTNOTE
+\setbeamertemplate{footnote}{
+    \noindent
+    \raggedright%
+    \insertfootnotemark\quad\insertfootnotetext\par
+}
+
+\setbeamertemplate{footline}{
+    \ifnum\insertframenumber>1
+        \vspace{0.1\paperheight}
+    \fi
+}
+
+% ========== PER SECTION TABLE OF CONTENTS
+\newcommand{\enablesectiontoc}{
+    \AtBeginSection[]{
+        \begin{frame}[t]{Outline}
+            \tableofcontents[currentsection]
+        \end{frame}
+    }
+}
+
+% ========== Function: `emphcol`
+\newcommand{\emphcol}[1]{\textcolor{emphasisblue}{\textbf{#1}}}
+
+% ========== ENVIRONMENT: `content`
+\newenvironment{content}[1]{
+    \begin{frame}[t]{#1}
+}{
+    \end{frame}
+}
+
+\endinput
